@@ -1,0 +1,21 @@
+services:
+  tedee-monitor:
+    build: .
+    container_name: tedee-monitor
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+      - TEDEE_DEVICE_ID=${TEDEE_DEVICE_ID}
+      - TEDEE_API_TOKEN=${TEDEE_API_TOKEN}
+      - MQTT_BROKER_HOST=${MQTT_BROKER_HOST}
+      - MQTT_BROKER_PORT=${MQTT_BROKER_PORT}
+      - MQTT_USERNAME=${MQTT_USERNAME}
+      - MQTT_PASSWORD=${MQTT_PASSWORD}
+      - MQTT_TOPIC=${MQTT_TOPIC}
+      - MONITOR_INTERVAL=${MONITOR_INTERVAL}
+    networks:
+      - tedee-network
+
+networks:
+  tedee-network:
+    driver: bridge
